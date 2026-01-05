@@ -1,0 +1,43 @@
+{% extends 'main.html' %}
+{% block content %}
+<h1>Register</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <p>
+        {{ form.username.label_tag }}<br>
+        {{ form.username }}<br>
+        {{ form.username.errors }}
+    </p>
+
+    <p>
+        {{ form.email.label_tag }}<br>
+        {{ form.email }}<br>
+        {{ form.email.errors }}
+    </p>
+
+    <p>
+        {{ form.password.label_tag }}<br>
+        {{ form.password }}<br>
+        {{ form.password.errors }}
+    </p>
+
+    <p>
+        {{ form.confirm_password.label_tag }}<br>
+        {{ form.confirm_password }}<br>
+        {{ form.confirm_password.errors }}
+    </p>
+
+    <p>
+        {{ form.is_student }} I am a student<br>
+        {{ form.is_teacher }} I am a teacher<br>
+        {{ form.is_student.errors }}{{ form.is_teacher.errors }}
+    </p>
+
+    <button type="submit" class="btn">Register</button>
+</form>
+
+<p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+{% endblock %}

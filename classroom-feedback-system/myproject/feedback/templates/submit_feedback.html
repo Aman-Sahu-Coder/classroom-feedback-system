@@ -1,0 +1,20 @@
+{% extends 'main.html' %}
+{% block content %}
+<h1>Submit Feedback (Anonymous)</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p>
+        {{ form.message.label_tag }}<br>
+        {{ form.message }}
+    </p>
+    <p>
+        {{ form.rating.label_tag }}<br>
+        {{ form.rating }}
+    </p>
+    <button type="submit" class="btn">Send</button>
+</form>
+
+<p><a href="{% url 'dashboard' %}">Back to dashboard</a></p>
+{% endblock %}

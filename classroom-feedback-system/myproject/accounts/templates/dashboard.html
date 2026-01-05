@@ -1,0 +1,71 @@
+{% extends 'main.html' %}
+{% block content %}
+<h1>Dashboard</h1>
+<p>Welcome, {{ user.username }}!</p>
+
+{% if profile.is_student %}
+    <h2>Student Panel</h2>
+    <p>Total doubts: {{ total_doubts }}</p>
+    <p>
+        <a href="{% url 'create_doubt' %}" class="btn">Create Doubt</a>
+        <a href="{% url 'submit_feedback' %}" class="btn btn-secondary">Submit Feedback</a>
+    </p>
+
+    <h3>Your doubts</h3>
+    <ul>
+        {% for d in doubts %}
+            <li>
+                <strong>{{ d.title }}</strong> -
+                {% if d.is_resolved %}
+                    Resolved
+                {% else %}
+                    Pending
+                {% endif %}
+                <br>
+                {{ d.description }}
+
+                {# show teacher reply when available #}
+                {% if d.is_resolved and d.reply %}
+                    <br><strong>Teacher reply:</strong> {{ d.reply.answer }}
+
+                    {# show rating or link to rate #}
+                    {% if d.reply.rating %}
+                        <br><strong>Your rating:</strong> {{ d.reply.rating }} / 5
+                    {% else %}
+                        <br><a href="{% url 'rate_reply' d.id %}">Rate this reply</a>
+                    {% endif %}
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>No doubts yet.</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% if profile.is_teacher %}
+    <h2>Teacher Panel</h2>
+
+    <h3>Pending doubts</h3>
+    <ul>
+        {% for d in pending_doubts %}
+            <li>
+                {{ d.title }} by {{ d.student.username }}
+                (<a href="{% url 'reply_doubt' d.id %}">Reply</a>)
+            </li>
+        {% empty %}
+            <li>No pending doubts.</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Recent feedback</h3>
+    <ul>
+        {% for f in feedback_list %}
+            <li>
+                {{ f.message }}{% if f.rating %} (Rating: {{ f.rating }}){% endif %}
+            </li>
+        {% empty %}
+            <li>No feedback yet.</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

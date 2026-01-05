@@ -1,0 +1,46 @@
+{% extends 'main.html' %}
+{% block content %}
+<h1>Doubts</h1>
+
+{% if profile.is_student %}
+    <p><a href="{% url 'create_doubt' %}">Create new doubt</a></p>
+{% endif %}
+
+<ul>
+    {% for d in doubts %}
+        <li>
+            <strong>{{ d.title }}</strong>
+            by {{ d.student.username }}
+            - {% if d.is_resolved %}
+                Resolved
+              {% else %}
+                Pending
+              {% endif %}
+            <br>
+            {{ d.description }}
+
+            {# show teacher reply to everyone if it exists #}
+            {% if d.is_resolved and d.reply %}
+                <br><strong>Teacher reply:</strong> {{ d.reply.answer }}
+
+                {# student can see rating or rate the reply #}
+                {% if profile.is_student %}
+                    {% if d.reply.rating %}
+                        <br><strong>Your rating:</strong> {{ d.reply.rating }} / 5
+                    {% else %}
+                        <br><a href="{% url 'rate_reply' d.id %}">Rate this reply</a>
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+
+            {% if profile.is_teacher %}
+                (<a href="{% url 'reply_doubt' d.id %}">Reply / View</a>)
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No doubts.</li>
+    {% endfor %}
+</ul>
+
+<p><a href="{% url 'dashboard' %}">Back to dashboard</a></p>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'main.html' %}
+{% block content %}
+<h1>All Feedback</h1>
+
+<ul>
+    {% for f in feedback_list %}
+        <li>
+            {{ f.message }}
+            {% if f.rating %}- Rating: {{ f.rating }}{% endif %}
+            ({{ f.created_at }})
+        </li>
+    {% empty %}
+        <li>No feedback submitted yet.</li>
+    {% endfor %}
+</ul>
+
+<p><a href="{% url 'dashboard' %}">Back to dashboard</a></p>
+{% endblock %}

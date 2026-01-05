@@ -1,0 +1,22 @@
+{% extends 'main.html' %}
+{% block content %}
+<h1>Rate teacher reply</h1>
+
+<h3>{{ doubt.title }}</h3>
+<p>{{ doubt.description }}</p>
+
+{% if doubt.reply %}
+    <p><strong>Teacher reply:</strong> {{ doubt.reply.answer }}</p>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    <p>
+        {{ form.rating.label_tag }} (0–5)<br>
+        {{ form.rating }}
+    </p>
+    <button type="submit" class="btn">Save rating</button>
+</form>
+
+<p><a href="{% url 'dashboard' %}">Back to dashboard</a></p>
+{% endblock %}

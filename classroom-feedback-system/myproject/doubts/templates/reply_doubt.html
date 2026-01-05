@@ -1,0 +1,20 @@
+{% extends 'main.html' %}
+{% block content %}
+<h1>Reply to doubt</h1>
+
+<h3>{{ doubt.title }}</h3>
+<p>{{ doubt.description }}</p>
+<p>Student: {{ doubt.student.username }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p>
+        {{ form.answer.label_tag }}<br>
+        {{ form.answer }}
+    </p>
+    <button type="submit" class="btn">Save reply</button>
+</form>
+
+<p><a href="{% url 'doubt_list' %}">Back to doubts</a></p>
+{% endblock %}

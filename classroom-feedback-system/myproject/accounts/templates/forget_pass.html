@@ -1,0 +1,15 @@
+{% extends 'main.html' %}
+{% block content %}
+<h1>Forgot Password</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <p>
+        <label for="id_username">Enter your username:</label><br>
+        <input type="text" name="username" id="id_username" required>
+    </p>
+    <button type="submit" class="btn">Continue</button>
+</form>
+
+<p><a href="{% url 'login' %}">Back to login</a></p>
+{% endblock %}
