@@ -1,4 +1,4 @@
-Classroom Feedback System
+CLASSROOM FEEDBACK SYSTEM
 
 A modern Django-based web application that connects students with teachers to resolve academic doubts efficiently.
 
